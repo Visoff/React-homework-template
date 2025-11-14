@@ -1,31 +1,48 @@
 import { useState, useEffect } from 'react'
 import { Category } from './components/Category'
 import './style.css'
+import { BASE_URL } from './constants'
 
 export function App() {
-    const [tasks, setTasks] = useState({
-        todo: [],
-        in_progress: [],
-        done: [],
-    })
+    const [app, setApp] = useState(localStorage.getItem('app_id'))
+    const [categories, setCategories] = useState([])
 
     useEffect(() => {
-        const ls_tasks = localStorage.getItem('tasks')
-        if (ls_tasks) {
-            setTasks(JSON.parse(ls_tasks))
+        if (!app) {
+            fetch(`${BASE_URL}/app/`, {
+                "method": "POST",
+            }).then(res => res.json())
+            .then(data => {
+                setApp(data.id)
+                localStorage.setItem('app_id', data.id)
+            })
+            return;
         }
-    }, [])
+        fetch(`${BASE_URL}/app/${app}/categories`)
+            .then(res => res.json())
+            .then(data => setCategories(data))
+    }, [app])
 
-    useEffect(() => {
-        localStorage.setItem('tasks', JSON.stringify(tasks))
-    }, [tasks])
+    function addCategory() {
+        const name = prompt("Введите название категории")
+        fetch(`${BASE_URL}/app/${app}/category`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ name })
+        }).then(res => res.json())
+        .then(data => {
+            setCategories([...categories, data])
+        })
+    }
 
     return (
         <div className="App">
-            {Object.keys(tasks).map(category_name => {
-                return <Category key={category_name} category_name={category_name} tasks={tasks} setTasks={setTasks} />
+            {categories.map(category => {
+                return <Category key={category.id} category={category} />
             })}
-            <div onClick={() => setTasks({ ...tasks, [prompt("Введите название категории")]: [] })}>+</div>
+            <div onClick={addCategory}>+</div>
         </div>
     )
 }

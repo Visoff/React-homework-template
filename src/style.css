@@ -37,6 +37,37 @@
     transition: all .2s ease-in-out;
 }
 
+.category-header-context-menu {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: var(--cursor-y);
+    left: var(--cursor-x);
+    border: 1px solid black;
+    border-radius: 12px;
+    background: hsla(0, 0%, 0%, .2);
+
+    &::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100vw;
+        height: 100vh;
+        background: hsla(0, 0%, 0%, .1);
+    }
+
+    & button {
+        background: transparent;
+        border: none;
+        padding: 1em;
+
+        &:hover {
+            background: hsla(0, 0%, 0%, .1);
+        }
+    }
+}
+
 .task-card {
     display: flex;
     justify-content: flex-start;
@@ -46,24 +77,34 @@
     background-clip: text;
 }
 
-@keyframes task-card-hover {
-    0% {
-        background-color: black;
-    }
-
-    100% {
-        background-color: blueviolet;
-    }
-}
-
-.task-card:hover {
-    animation: task-card-hover .2s ease-in-out forwards;
-}
-
-.task-card-action {
-    background: none;
+.task-card-context-menu {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: var(--cursor-y);
+    left: var(--cursor-x);
     border: 1px solid black;
-    border-radius: 50%;
-    aspect-ratio: 1;
-    transition: all .2s ease-in-out;
+    border-radius: 12px;
+    background: hsla(0, 0%, 0%, .2);
+
+    &::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 100vw;
+        height: 100vh;
+        background: hsla(0, 0%, 0%, .1);
+        z-index: -1;
+    }
+
+    & button {
+        background: transparent;
+        border: none;
+        padding: 1em;
+
+        &:hover {
+            background: hsla(0, 0%, 0%, .1);
+        }
+    }
 }

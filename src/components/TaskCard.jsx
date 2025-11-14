@@ -1,48 +1,56 @@
 import { useState } from "react";
+import { BASE_URL } from "../constants";
 
-export function TaskCard({ task, category_name, setTasks }) {
-    const [hovered, setHovered] = useState(false)
+export function TaskCard({ task }) {
+    const [context_menu_active, setContextMenuActive] = useState(false)
 
     function deleteTask() {
-        setTasks(p => {return {
-            ...p,
-            [category_name]: p[category_name].filter(t => t.id !== task.id)
-        }})
-    }
-
-    function editTask() {
-        setTasks(p => {
-            return {
-                ...p,
-                [category_name]: p[category_name].map(t => {
-                    if (t.id === task.id) {
-                        return {
-                            ...t,
-                            name: prompt("Введите новое название задачи")
-                        }
-                    }
-                    return t
-                })
-            }
+        fetch(`${BASE_URL}/task/${task.id}`, {
+            method: 'DELETE'
+        }).then(() => {
+            window.location.reload()
         })
     }
 
+    function editTask() {
+        const name = prompt("Введите название задачи")
+        fetch(`${BASE_URL}/task/${task.id}`, {
+            method: 'PATCH',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({ name })
+        }).then(() => {
+            window.location.reload()
+        })
+    }
+
+    function ContextMenuClose(e) {
+        if (e.target === e.currentTarget) {
+            setContextMenuActive(false)
+        }
+    }
+
+    function ContextMenuOpen(e) {
+        e.preventDefault()
+        setContextMenuActive(true)
+        document.body.style.setProperty("--cursor-x", `${e.clientX}px`)
+        document.body.style.setProperty("--cursor-y", `${e.clientY}px`)
+    }
+
     return <div
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => setHovered(false)}
+        onContextMenu={ContextMenuOpen}
         className="task-card">
         {task.name}
-        {hovered ? 
-            <>
+        {context_menu_active ? 
+            <div onClick={ContextMenuClose} className="task-card-context-menu">
                 <button
-                    className="task-card-action"
                     onClick={deleteTask}
-                >🗑️</button>
+                >Delete</button>
                 <button
-                    className="task-card-action"
                     onClick={editTask}
-                >✏️</button>
-            </>
+                >Edit</button>
+            </div>
         : null
         }
     </div>
