@@ -4,7 +4,7 @@ export function Category({ category_name, tasks, setTasks }) {
     return <div key={category_name} className="category">
         <span className="category-header">{category_name}</span>
         {tasks[category_name].map(task => {
-            return <TaskCard key={task.id} task={task} setTask={setTasks} />
+            return <TaskCard key={task.id} task={task} category_name={category_name} setTasks={setTasks} />
         })}
         <div onClick={() => {
             setTasks({

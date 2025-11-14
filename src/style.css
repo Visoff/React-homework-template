@@ -38,6 +38,9 @@
 }
 
 .task-card {
+    display: flex;
+    justify-content: flex-start;
+    align-content: center;
     color: transparent;
     background: black;
     background-clip: text;
@@ -55,4 +58,12 @@
 
 .task-card:hover {
     animation: task-card-hover .2s ease-in-out forwards;
+}
+
+.task-card-action {
+    background: none;
+    border: 1px solid black;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    transition: all .2s ease-in-out;
 }
